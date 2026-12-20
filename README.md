@@ -10,6 +10,12 @@ Fly through moving gates and return to the pad in this green-vector arcade game.
 
 **Why the source build stops there:** The released pilot links six frozen Forge exports into the game. Leaving those artifacts out lets anyone build and change the manual game without private files or a Forge installation. The standalone example shows how to connect a model you generate yourself. It does not replace or reproduce the six-model pilot.
 
+## Run it, change it, reuse the method
+
+1. **Run it.** Verify the [Windows ZIP and checksum](https://github.com/billmathers-bittrace/bittrace-drone-tag-demo/releases/tag/drone-tag). Fly a course manually, then try the shipped pilot. The released binary has the full six-model pilot.
+2. **Change one thing.** Follow [Build the manual game](#build-the-manual-game). Start with a course or a control in [`src/lib.rs`](src/lib.rs) and run the tests. This source build is manual play; it does not rebuild the six-model pilot today.
+3. **Try Forge on your own task.** Run the [Rust lineup example](examples/forge-lineup/) with a Forge export you generate. Then read the [multi-model build guide](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/BUILD_GUIDE.md) to see how the game combined separate decisions. First verify one input-to-output path against a simple rule; then test the combined system in a full run.
+
 ## Build the manual game
 
 On Windows x64, use Rust 1.90 or later and the Visual Studio C++ build tools.
