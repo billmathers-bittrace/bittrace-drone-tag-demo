@@ -1,8 +1,28 @@
 # BitTrace Drone Tag
 
-Drone Tag is a green-vector arcade game with a manual pilot, a Windows pilot, and an optional 8-bit-board pilot.
+Fly through moving gates and return to the pad in this green-vector arcade game.
 
-- [Download the Windows x64 demo and see its SHA-256](https://github.com/billmathers-bittrace/bittrace-drone-tag-demo/releases/tag/drone-tag). Extract the full ZIP and open `BitTrace-Drone-Tag.exe`.
-- [Build guide](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/BUILD_GUIDE.md) · [Model card](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/MODEL_CARD.md) · [Training methods](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/TRAINING_METHODS.md)
+**Play the released demo:** [Windows x64 download and checksum](https://github.com/billmathers-bittrace/bittrace-drone-tag-demo/releases/tag/drone-tag). Extract the full ZIP and open `BitTrace-Drone-Tag.exe`. The released binary includes the PC pilot and optional 8-bit board mode.
 
-This repository is the public release home for the arcade demo. For Forge itself, use [Forge Community](https://github.com/BitTrace-AI/forge-community). The [original release](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag) remains available for existing links and its original assets.
+**Build and modify:** The MIT-licensed source in this repo is the **manual desktop game**: game physics, controls, courses, scoring, and rendering. It builds without private models or Forge. The full six-model pilot is in the released binary, not this source tree.
+
+**Use Forge on your own model:** The [Rust lineup example](examples/forge-lineup/) builds against a Forge C export you generate separately. It demonstrates one synthetic decision; it does not control the desktop game. Start there, then use the [multi-model build guide](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/BUILD_GUIDE.md) and [model card](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/MODEL_CARD.md) to see how the release combined six decisions.
+
+## Build the manual game
+
+On Windows x64, use Rust 1.90 or later and the Visual Studio C++ build tools.
+
+```powershell
+cargo test --locked
+cargo run --locked
+```
+
+Enter starts a round; W/A/S/D move, arrow keys lift or turn, N changes course, and R restarts. M switches game type. See the keyboard legend for more controls.
+
+On Windows, this source passed 44 Rust tests, the desktop startup smoke, and the complete built-in keyboard replay. These checks do not retest the original six-model pilot or hardware.
+
+## Licensing
+
+The BitTrace-authored **demo application and integration source** in this repository is [MIT-licensed](LICENSE), including commercial reuse of that source. Third-party dependencies retain their own licenses. The MIT license does not cover the Forge engine or API implementation, Forge binaries, separately distributed models or generated artifacts, or other proprietary BitTrace IP. Commercial use of proprietary BitTrace components in a product is subject to the applicable [BitTrace license](https://bittrace.ai/licensing/); modifying or reusing the MIT application code alone does not require a Forge license. The released demo package retains its existing terms.
+
+[Forge Community reports and discussions](https://github.com/BitTrace-AI/forge-community/discussions) · [Original release and legacy downloads](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag)

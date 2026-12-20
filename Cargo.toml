@@ -1,0 +1,9 @@
+[package]
+name = "bittrace-drone-tag"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+minifb = { version = "=0.28.0", default-features = false, features = ["x11"] }
