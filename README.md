@@ -8,6 +8,8 @@ Fly through moving gates and return to the pad in this green-vector arcade game.
 
 **Use Forge on your own model:** The [Rust lineup example](examples/forge-lineup/) builds against a Forge C export you generate separately. It demonstrates one synthetic decision; it does not control the desktop game. Start there, then use the [multi-model build guide](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/BUILD_GUIDE.md) and [model card](https://github.com/BitTrace-AI/forge-community/blob/main/examples/drone-tag/MODEL_CARD.md) to see how the release combined six decisions.
 
+**Why the source build stops there:** The released pilot links six frozen Forge exports into the game. Leaving those artifacts out lets anyone build and change the manual game without private files or a Forge installation. The standalone example shows how to connect a model you generate yourself. It does not replace or reproduce the six-model pilot.
+
 ## Build the manual game
 
 On Windows x64, use Rust 1.90 or later and the Visual Studio C++ build tools.
